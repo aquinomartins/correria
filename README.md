@@ -1,6 +1,6 @@
 # Correria — Arquiteturas Distribuídas
 
-Aplicação web interativa para exposição presencial. Visitantes acessam `/participar` pelo celular, escrevem uma frase curta e condensam uma assinatura atmosférica coletiva exibida em tempo real em `/exhibition`. A frase não aparece como legenda: ela vira clima, borda, ritmo de pincelada, densidade, deriva, luz, sombra e duração da nuvem.
+Aplicação web interativa para exposição presencial.
 
 ## Estrutura
 
@@ -12,59 +12,6 @@ Aplicação web interativa para exposição presencial. Visitantes acessam `/par
 - `public/js/shared.js` — utilitários compartilhados e conexão Socket.IO com reconexão.
 - `public/js/participant.js` — criação e atualização da nuvem do visitante.
 - `public/js/exhibition.js` — pintura generativa em Canvas com fundo pictórico pré-renderizado e nuvens gráficas interativas.
-
-## Direção estética da exposição
-
-A rota `/exhibition` opera como uma pintura atmosférica viva, não como simulação meteorológica. A nova versão simplifica a antiga nuvem volumétrica e adota uma linguagem gráfica, expressiva e performática: céu dominante, horizonte baixo, campo/planalto do Cerrado, chapadas discretas, caminhos ocres, pinceladas aparentes, bordas marcadas, linhas curvas e massas de cor.
-
-A inspiração geral vem da energia pictórica de campos, céus, nuvens e paisagens pós-impressionistas, especialmente pelo uso de pinceladas curtas, direcionais e rítmicas. A obra não copia uma pintura específica: continua sendo **“Nuvens Holandesas sobre o Planalto Central”**, com céu amplo, profundidade atmosférica, sombra no solo e nuvem como arquitetura da paisagem.
-
-## Arquitetura visual e performance
-
-O canvas foi separado em camadas lógicas:
-
-1. **Fundo pictórico fixo ou semi-fixo**
-   - Pré-renderizado em um canvas auxiliar (`backgroundCanvas`).
-   - Reconstruído no carregamento e em mudanças de tamanho da janela.
-   - Pode usar imagem autoral de fundo ou gerar uma paisagem procedural.
-   - Concentra textura, pinceladas do céu, campo, planalto e vinheta para evitar redesenho pesado a cada frame.
-
-2. **Camada interativa de nuvens**
-   - Redesenhada em tempo real com economia formal.
-   - Usa formas orgânicas em `Path2D`, preenchimentos simples, contornos expressivos, sombras gráficas e poucas pinceladas internas.
-   - Evita blur pesado, centenas de partículas e aparência 3D/digital.
-
-O loop de renderização limpa a tela, desenha o fundo pré-renderizado, atualiza nuvens, projeta sombras gráficas, desenha nuvens com bordas/pinceladas e aplica uma névoa atmosférica leve.
-
-## Imagem de fundo opcional
-
-Você pode substituir o fundo procedural por uma imagem autoral:
-
-1. Crie a pasta `public/assets`, se ela ainda não existir.
-2. Coloque a imagem em um destes caminhos:
-   - `public/assets/background.jpg`
-   - `public/assets/background.png`
-3. Abra ou recarregue `/exhibition`.
-
-A aplicação tenta carregar primeiro `/assets/background.jpg` e depois `/assets/background.png`. Se nenhuma existir, nada quebra: o fundo procedural pictórico é usado automaticamente. A imagem carregada é aplicada com lógica equivalente a `object-fit: cover` dentro do canvas e recebe uma veladura/textura leve para integrar as nuvens.
-
-Para trocar a imagem, substitua o arquivo mantendo o mesmo nome. Em produção, faça commit da nova imagem ou envie-a junto com o deploy.
-
-## Interação do visitante
-
-Em `/participar`, o visitante escreve uma frase curta e ajusta controles simples:
-
-- Posição no horizonte
-- Altura no céu
-- Escala da nuvem
-- Distância
-- Densidade
-- Deriva
-- Luz
-- Sombra
-- Traço da nuvem
-
-A frase é sanitizada, limitada a 80 caracteres e transformada em uma semente determinística. Essa semente influencia número de lóbulos, curvatura, densidade, ritmo das pinceladas, direção de deriva, temperatura da cor, força do contorno e tempo de vida.
 
 ## Rodar localmente
 
