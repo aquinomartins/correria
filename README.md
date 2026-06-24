@@ -1,4 +1,4 @@
-# Nuvens Holandesas — Arquiteturas Atmosféricas Distribuídas
+# Correria — Arquiteturas Distribuídas
 
 Aplicação web interativa para exposição presencial. Visitantes acessam `/participar` pelo celular, escrevem uma frase curta e condensam uma assinatura atmosférica coletiva exibida em tempo real em `/exhibition`. A frase não aparece como legenda: ela vira clima, borda, ritmo de pincelada, densidade, deriva, luz, sombra e duração da nuvem.
 
